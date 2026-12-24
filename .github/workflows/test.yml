@@ -23,6 +23,7 @@ jobs:
           apt-get install -y python3-pytest python3-colcon-common-extensions
 
       - name: Build and test
+        shell: bash
         run: |
           source /opt/ros/jazzy/setup.bash
           cd ros2_ws
