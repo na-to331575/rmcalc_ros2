@@ -1,4 +1,4 @@
-![test](https://github.com/あなたのユーザー名/rmcalc_ros2/actions/workflows/test.yml/badge.svg)
+![test](https://github.com/na-to331575/rmcalc_ros2/actions/workflows/test.yml/badge.svg)
 
 筋トレで使用した重量と回数から, O'Conner法を用いて推定1RMと目的別のおすすめ重量を計算するROS 2パッケージです.
 
