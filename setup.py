@@ -24,7 +24,6 @@ setup(
         ],
     },
 )
-EOFcd ~/ros2_ws/src/rmcalc_ros2
 cat << 'EOF' > setup.py
 from setuptools import find_packages, setup
 
