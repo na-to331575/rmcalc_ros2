@@ -1,0 +1,32 @@
+name: test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container:
+      image: ros:jazzy
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: ros2_ws/src/rmcalc_ros2
+
+      - name: Install test dependencies
+        run: |
+          apt-get update
+          apt-get install -y python3-pytest python3-colcon-common-extensions
+
+      - name: Build and test
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd ros2_ws
+          colcon build --packages-select rmcalc_ros2
+          source install/setup.bash
+          PYTHONPATH="src/rmcalc_ros2:$PYTHONPATH" pytest src/rmcalc_ros2/test/test_rmcalc.py
+          bash src/rmcalc_ros2/test/test.bash "$(pwd)/.."
