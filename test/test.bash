@@ -1,4 +1,3 @@
-cat << 'EOF' > test/test.bash
 #!/bin/bash
 # SPDX-FileCopyrightText: 2026 Nitta Nanato
 # SPDX-License-Identifier: BSD-3-Clause
@@ -30,5 +29,3 @@ kill $NODE_PID 2>/dev/null || true
 cat /tmp/rmcalc_out.log
 grep -q "1RM: 75.0 kg" /tmp/rmcalc_out.log || exit 1
 echo "TEST PASSED"
-EOF
-chmod +x test/test.bash 
