@@ -1,3 +1,5 @@
+![test](https://github.com/あなたのユーザー名/rmcalc_ros2/actions/workflows/test.yml/badge.svg)
+
 筋トレで使用した重量と回数から, O'Conner法を用いて推定1RMと目的別のおすすめ重量を計算するROS 2パッケージです.
 
 ## 動作環境
@@ -49,6 +51,13 @@ data: '1RM: 75.0 kg (筋力85%: 63.8 kg, 筋肥大75%: 56.2 kg, 持久力65%: 48
  * 単体テスト (test/test_rmcalc.py): 1RM計算および文字列生成の検証 (正常系・異常系)
 
  * 通信テスト (test/test.bash): ノード起動, /workout_input 送信, /rm_result 受信の検証
+
+```bash
+# ワークスペースでビルド後に実行
+cd ~/ros2_ws
+pytest src/rmcalc_ros2/test/test_rmcalc.py
+bash src/rmcalc_ros2/test/test.bash
+```
 
 ## ライセンス
 * このソフトウェアは, 3条項BSDライセンスのもとで公開されています. 詳細は LICENSE を参照してください.
