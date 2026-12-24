@@ -2,10 +2,6 @@
 # SPDX-FileCopyrightText: 2026 Nitta Nanato
 # SPDX-License-Identifier: BSD-3-Clause
 
-dir=~
-[ "$1" != "" ] && dir="$1"
-
-cd "$dir/ros2_ws"
 source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 
@@ -19,7 +15,7 @@ timeout 15 ros2 topic echo --once /rm_result > /tmp/rmcalc_out.log 2>&1 &
 ECHO_PID=$!
 sleep 3
 
-# 入力を1回送信（無限待機防止のため timeout を付ける）
+# 入力を1回送信
 timeout 15 ros2 topic pub --once -w 1 /workout_input std_msgs/msg/String "{data: '60 10'}"
 
 # 受信完了を待つ
@@ -33,5 +29,3 @@ cat /tmp/rmcalc_out.log
 
 grep -q "1RM: 75.0 kg" /tmp/rmcalc_out.log || exit 1
 echo "TEST PASSED"
-EOF
-chmod +x test/test.bash
